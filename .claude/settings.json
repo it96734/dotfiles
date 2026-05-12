@@ -1,0 +1,9 @@
+{
+  "theme": "dark",
+  "model": "haiku",
+  "statusLine": {
+    "type": "command",
+    "command": "jq -r 'now as $now | \"Model: \\(.model.display_name) | Tokens: \\(.context_window.total_input_tokens)i \\(.context_window.total_output_tokens)o (\\(.context_window.remaining_percentage)% remaining) | \\((.rate_limits.five_hour.resets_at - $now) as $diff | if $diff > 0 then (($diff / 3600 | floor) | tostring) + \":\" + (($diff % 3600 / 60 | floor) | tostring | if length == 1 then \"0\" + . else . end) + \" to reset\" else \"reset now\" end)\"' 2>/dev/null || echo 'Status unavailable'",
+    "refreshInterval": 5
+  }
+}
